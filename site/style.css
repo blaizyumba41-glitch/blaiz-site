@@ -303,3 +303,20 @@ footer .logo{color:#f3f1ee}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}
   .sig .f{opacity:1!important}#intro .itx .wm{clip-path:none!important}.folder .peek img{translate:0 0!important;opacity:1!important}.wa-cta .phone,.wa-cta .wlogo{transform:none!important;opacity:1!important}.wa-cta .type{clip-path:none!important}.scr>*{opacity:1!important;transform:none!important}.rv,.hin,.fan img,.sticker{opacity:1!important;transform:none!important;translate:none!important;scale:1!important;rotate:0deg!important}.w>span{transform:none!important}
   .sig path{stroke-dashoffset:0!important;fill-opacity:1!important}.wm{clip-path:none!important}.svc svg *{stroke-dashoffset:0!important}.steps li::before{transform:none!important}#intro{display:none}}
+
+/* ---------- bouton de langue FR / EN ---------- */
+.lang{display:flex;gap:2px;padding:3px;border:1.5px solid #3a3a40;border-radius:999px;flex:none}
+.nav nav + .lang{margin-left:4px}
+.lang button{min-width:40px;min-height:34px;padding:0 10px;border:0;border-radius:999px;background:none;color:inherit;font:800 13px Montserrat,sans-serif;letter-spacing:.04em;cursor:pointer;opacity:.7;transition:background .25s,color .25s,opacity .25s,transform .15s}
+.lang button:active{transform:scale(.92)}
+.lang button[aria-pressed=true]{background:var(--or);color:#fff;opacity:1}
+@media(max-width:600px){.lang{margin-left:auto}}
+
+/* ---------- grille tarifaire en rideau ---------- */
+.grille-btn{margin-bottom:4px}
+.grille-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.grille-btn[aria-expanded=true] svg{transform:rotate(180deg)}
+.grille-btn:active{transform:scale(.97)}
+.grille{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .6s cubic-bezier(.2,.7,.2,1),opacity .45s,margin .6s}
+.grille.on{grid-template-rows:1fr;opacity:1;margin-top:22px}
+.grille-in{overflow:hidden;min-height:0}

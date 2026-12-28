@@ -9,6 +9,8 @@
    - Gardez la virgule à la fin de chaque ligne d'une liste.
    - Pour une apostrophe dans un texte, écrivez-la normalement : "l'idée".
    - Après une modification, rechargez la page pour voir le résultat.
+   - La version anglaise du site est dans contenu-en.js : faites-y le même
+     changement en anglais (mêmes noms de fichiers pour les images et vidéos).
    ===================================================================== */
 
 window.SITE = {
@@ -47,6 +49,8 @@ window.SITE = {
 
     titreTarifs: "Tarifs",
     introTarifs: "Prix indicatifs en dollars américains. Ils peuvent varier selon la complexité du projet.",
+    boutonGrille: "Voir la grille tarifaire",
+    boutonGrilleFermer: "Masquer la grille tarifaire",
     conditions: ["Acompte de 60 % à la commande", "Fichiers prêts pour l'impression et le digital", "Motion design et logiciels sur devis"],
 
     nom: "Blaise Yumba",
@@ -63,7 +67,28 @@ window.SITE = {
     boutonFormulaire: "Préparer mon message",
     boutonEnvoyer: "Envoyer sur WhatsApp",
     boutonCopier: "Copier le message",
-    piedDePage: "© 2026 Blaise Yumba · Designer graphique · Lubumbashi"
+    messageCopie: "Message copié",
+    piedDePage: "© 2026 Blaise Yumba · Designer graphique · Lubumbashi",
+
+    /* menu, boutons et formulaire */
+    navRealisations: "Réalisations", navMotion: "Motion", navServices: "Services", navTarifs: "Tarifs", navApropos: "À propos", navContact: "Contact",
+    boutonPasser: "Passer",
+    fermer: "Fermer",
+    ouvrirDossier: "Ouvrir le dossier",
+    voirEnGrand: "Voir {titre} en grand",
+    voirVideo: "Voir la vidéo {titre}",
+    affichesCompte: "affiches",
+    devisTitre: "DEVIS", devisTotal: "Total", devisEnvoyer: "Envoyer ✓",
+    champNom: "Votre nom", exempleNom: "Ex. : Marvelous Restaurant",
+    champService: "Service",
+    champDelai: "Pour quand ?", exempleDelai: "Ex. : vendredi prochain",
+    champBudget: "Budget (USD)", exempleBudget: "Ex. : 50",
+    champProjet: "Votre projet", exempleProjet: "Ex. : une affiche pour notre soirée du 31 décembre, avec le menu et le prix d'entrée.",
+    erreurNom: "Écrivez votre nom (2 lettres minimum).",
+    erreurBudget: "Écrivez seulement un nombre, sans signe.",
+    messageDevis: "Bonjour Blaiz, je suis {nom}. Je souhaite un devis pour : {service}.",
+    ligneProjet: "Projet", lignePour: "Pour", ligneBudget: "Budget",
+    groupeDossiers: "Dossiers de réalisations", groupeTarifs: "Catégories de tarifs", groupeClients: "Clients"
   },
 
   /* ---------- CHIFFRES DU HAUT ---------- */

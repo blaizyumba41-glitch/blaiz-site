@@ -2,8 +2,21 @@
    Les textes, affiches, vidéos et prix sont dans contenu.js : ne modifiez ce fichier
    que pour changer le fonctionnement. */
 {
-const S = window.SITE || {};
+/* ---------- langue : français par défaut, anglais si choisi (ou ?lang=en dans l'adresse) ---------- */
+const LANGS = ["fr", "en"];
+let LANG = "fr";
+try {
+  const q = new URLSearchParams(location.search).get("lang");
+  const saved = localStorage.getItem("bz-lang");
+  if (LANGS.includes(q)) { LANG = q; localStorage.setItem("bz-lang", q); }
+  else if (LANGS.includes(saved)) LANG = saved;
+  else if (/^en/i.test(navigator.language || "") && !/^fr/i.test(navigator.language || "")) LANG = "en";
+} catch (e) {}
+if (LANG === "en" && !window.SITE_EN) LANG = "fr";
+document.documentElement.lang = LANG;
+const S = (LANG === "en" ? window.SITE_EN : window.SITE) || {};
 const T = S.textes || {};
+const fill = (s, o) => String(s ?? "").replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
 const $ = id => document.getElementById(id);
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -19,6 +32,20 @@ document.addEventListener("touchmove", e => { if (e.touches.length > 1) e.preven
 
 /* ---------- textes simples ---------- */
 document.querySelectorAll("[data-t]").forEach(el => { const v = T[el.dataset.t]; if (typeof v === "string") el.textContent = v; });
+document.querySelectorAll("[data-tp]").forEach(el => { const v = T[el.dataset.tp]; if (typeof v === "string") el.placeholder = v; });
+document.querySelectorAll("[data-ta]").forEach(el => { const v = T[el.dataset.ta]; if (typeof v === "string") el.setAttribute("aria-label", v); });
+
+/* ---------- bouton FR / EN ---------- */
+document.querySelectorAll("#lang button").forEach(b => {
+  b.setAttribute("aria-pressed", b.dataset.lang === LANG);
+  b.addEventListener("click", () => {
+    if (b.dataset.lang === LANG) return;
+    try { localStorage.setItem("bz-lang", b.dataset.lang); sessionStorage.setItem("bz-intro", "1"); } catch (e) {}
+    const u = new URL(location.href);
+    if (u.searchParams.has("lang")) { u.searchParams.delete("lang"); location.replace(u.href); }
+    else location.reload();
+  });
+});
 const starred = s => esc(s).replace(/\*([^*]+)\*/g, "<em>$1</em>");
 $("h1").innerHTML = String(T.titre || "").split(/\s+/).filter(Boolean)
   .map((w, i) => `<span class="w"><span style="--d:${(0.08 * i + 0.1).toFixed(2)}s">${starred(w)}</span></span>`).join(" ")
@@ -37,9 +64,9 @@ $("hint").textContent = T.aideDossier || "";
 $("photo").alt = (T.nom || "") + ", " + (T.metier || "");
 $("facts").innerHTML = (S.chiffres || []).map(c => `<div><b data-n="${+c.nombre || 0}" data-s="${esc(c.suffixe)}">${esc(c.nombre)}${esc(c.suffixe)}</b><span>${esc(c.texte)}</span></div>`).join("");
 const dv = S.devisTelephone || {lignes: [], total: ""};
-$("scr").innerHTML = `<span class="notch"></span><b style="--k:0">DEVIS</b><small style="--k:1">Blaiz The Designer</small>`
+$("scr").innerHTML = `<span class="notch"></span><b style="--k:0">${esc(T.devisTitre || "DEVIS")}</b><small style="--k:1">Blaiz The Designer</small>`
   + dv.lignes.map((l, i) => `<span class="ln" style="--k:${i + 2}"><i>${esc(l[0])}</i><i>${esc(l[1])}</i></span>`).join("")
-  + `<span class="tot" style="--k:${dv.lignes.length + 2}"><i>Total</i><i>${esc(dv.total)}</i></span><span class="ok" style="--k:${dv.lignes.length + 3}">Envoyer ✓</span>`;
+  + `<span class="tot" style="--k:${dv.lignes.length + 2}"><i>${esc(T.devisTotal || "Total")}</i><i>${esc(dv.total)}</i></span><span class="ok" style="--k:${dv.lignes.length + 3}">${esc(T.devisEnvoyer || "Envoyer ✓")}</span>`;
 
 /* ---------- données ---------- */
 const works = (S.affiches || []).filter(w => file("img", w.image));
@@ -91,7 +118,7 @@ const cats = [ALL, ...new Set(works.map(w => w.dossier))];
 const inCat = c => works.filter(w => c === ALL || w.dossier === c);
 folders.innerHTML = cats.map((c, i) => {
   const l = inCat(c), pk = [l[1] || l[0], l[0], l[2] || l[0]];
-  return `<button class="folder" type="button" data-i="${i}" aria-pressed="false" aria-label="Ouvrir le dossier ${esc(c)}"><span class="back"></span><span class="peek">${pk.map(w => `<img src="${file("img", w.image)}" alt="" loading="lazy">`).join("")}</span><span class="front"><b>${esc(c)}</b><small>${l.length}</small></span></button>`;
+  return `<button class="folder" type="button" data-i="${i}" aria-pressed="false" aria-label="${esc(T.ouvrirDossier || "Ouvrir le dossier")} ${esc(c)}"><span class="back"></span><span class="peek">${pk.map(w => `<img src="${file("img", w.image)}" alt="" loading="lazy">`).join("")}</span><span class="front"><b>${esc(c)}</b><small>${l.length}</small></span></button>`;
 }).join("");
 watch(folders);   // les dossiers restent immobiles, les affiches à l'intérieur bougent
 let open = null;
@@ -103,9 +130,9 @@ function show(i) {
   const c = cats[i], f = folders.querySelector(`[data-i="${i}"]`), list = inCat(c);
   folders.querySelectorAll(".folder").forEach(x => { x.classList.toggle("on", x === f); x.setAttribute("aria-pressed", x === f); });
   open = i;
-  hint.textContent = `${c} · ${list.length} affiches`;
+  hint.textContent = `${c} · ${list.length} ${T.affichesCompte || "affiches"}`;
   closeF.hidden = false;
-  grid.innerHTML = list.map(w => `<button class="card" type="button" data-w="${works.indexOf(w)}" aria-label="Voir ${esc(w.titre)} en grand"><img src="${file("img", w.image)}" alt="${esc(w.titre)}" loading="lazy"><span class="cap"><b>${esc(w.titre)}</b><span>${esc(w.detail)}</span></span></button>`).join("");
+  grid.innerHTML = list.map(w => `<button class="card" type="button" data-w="${works.indexOf(w)}" aria-label="${esc(fill(T.voirEnGrand || "Voir {titre} en grand", {titre: w.titre}))}"><img src="${file("img", w.image)}" alt="${esc(w.titre)}" loading="lazy"><span class="cap"><b>${esc(w.titre)}</b><span>${esc(w.detail)}</span></span></button>`).join("");
   const cards = [...grid.querySelectorAll(".card")];
   if (still) return;
   cards.forEach(cd => { cd.style.transform = fromFolder(cd, f); cd.style.opacity = "0"; });
@@ -133,7 +160,7 @@ closeF.addEventListener("click", () => { const r = folders.getBoundingClientRect
 
 /* ---------- vidéos ---------- */
 const rl = $("reels");
-rl.innerHTML = reels.map((r, i) => `<button class="reel" type="button" data-r="${i}" style="--r:${i % 2 ? 4 : -4}deg" aria-label="Voir la vidéo ${esc(r.titre)}"><video src="${file("vid", r.video)}" poster="${file("vid", r.image)}" muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><span class="cap"><b>${esc(r.titre)}</b><span>${esc(r.detail)}</span></span></button>`).join("");
+rl.innerHTML = reels.map((r, i) => `<button class="reel" type="button" data-r="${i}" style="--r:${i % 2 ? 4 : -4}deg" aria-label="${esc(fill(T.voirVideo || "Voir la vidéo {titre}", {titre: r.titre}))}"><video src="${file("vid", r.video)}" poster="${file("vid", r.image)}" muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><span class="cap"><b>${esc(r.titre)}</b><span>${esc(r.detail)}</span></span></button>`).join("");
 reveal(rl.querySelectorAll(".reel"), "tilt");
 const vio = new IntersectionObserver(es => es.forEach(en => {
   const v = en.target;
@@ -179,6 +206,17 @@ function showP(i) {
 if (keys.length) showP(0);
 tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) showP(+b.dataset.k); });
 
+/* ---------- grille tarifaire : s'ouvre et se referme comme un rideau ---------- */
+const gBtn = $("grilleBtn"), grille = $("grille"), gTxt = $("grilleTxt");
+gBtn.addEventListener("click", () => {
+  const on = gBtn.getAttribute("aria-expanded") !== "true";
+  gBtn.setAttribute("aria-expanded", on);
+  grille.classList.toggle("on", on);
+  grille.inert = !on;
+  gTxt.textContent = on ? (T.boutonGrilleFermer || T.boutonGrille || "") : (T.boutonGrille || "");
+  if (on) { const k = tabs.querySelector('[aria-pressed="true"]'); showP(k ? +k.dataset.k : 0); }
+});
+
 /* ---------- méthode ---------- */
 $("steps").innerHTML = (S.methode || []).map(m => `<li><b>${esc(m[0])}</b><span>${esc(m[1])}</span></li>`).join("");
 reveal(document.querySelectorAll(".steps li"));
@@ -190,7 +228,7 @@ reveal([document.querySelector(".about .photo")], "tilt");
 
 /* ---------- compteurs ---------- */
 if (!still) document.querySelectorAll("[data-n]").forEach(b => {
-  const n = +b.dataset.n, suf = b.dataset.s, fmt = v => Math.round(v).toLocaleString("fr-FR").replace(/\u202f|\u00a0/g, " ") + suf;
+  const n = +b.dataset.n, suf = b.dataset.s, fmt = v => Math.round(v).toLocaleString(LANG === "en" ? "en-US" : "fr-FR").replace(/\u202f|\u00a0/g, " ") + suf;
   b.textContent = fmt(0);
   const run = () => { const t0 = performance.now() + 900; const tick = t => { const p = Math.min(1, Math.max(0, (t - t0) / 1400)); b.textContent = fmt(n * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); };
   const wait = setInterval(() => { if (document.body.classList.contains("go")) { clearInterval(wait); run(); } }, 100);
@@ -202,8 +240,8 @@ const clean = v => v.replace(/[\u0000-\u001f\u007f]/g, " ").trim();
 function check(id) {
   const v = clean($(id).value);
   let m = "";
-  if (id === "nom" && v.length < 2) m = "Écrivez votre nom (2 lettres minimum).";
-  if (id === "budget" && v && !/^\d{1,6}$/.test(v)) m = "Écrivez seulement un nombre, sans signe.";
+  if (id === "nom" && v.length < 2) m = T.erreurNom || "Écrivez votre nom (2 lettres minimum).";
+  if (id === "budget" && v && !/^\d{1,6}$/.test(v)) m = T.erreurBudget || "Écrivez seulement un nombre, sans signe.";
   $("err-" + id).textContent = m;
   return !m;
 }
@@ -213,14 +251,16 @@ $("f").addEventListener("submit", e => {
   e.preventDefault();
   if (![check("nom"), check("budget")].every(Boolean)) return;
   const v = id => clean($(id).value);
-  text = `Bonjour Blaiz, je suis ${v("nom")}. Je souhaite un devis pour : ${v("service")}.`
-    + (v("msg") ? `\nProjet : ${v("msg")}` : "") + (v("delai") ? `\nPour : ${v("delai")}` : "") + (v("budget") ? `\nBudget : ${v("budget")} $` : "");
+  const sep = LANG === "en" ? ": " : " : ";
+  text = fill(T.messageDevis || "Bonjour Blaiz, je suis {nom}. Je souhaite un devis pour : {service}.", {nom: v("nom"), service: v("service")})
+    + (v("msg") ? `\n${T.ligneProjet || "Projet"}${sep}${v("msg")}` : "") + (v("delai") ? `\n${T.lignePour || "Pour"}${sep}${v("delai")}` : "")
+    + (v("budget") ? `\n${T.ligneBudget || "Budget"}${sep}${LANG === "en" ? "$" + v("budget") : v("budget") + " $"}` : "");
   $("outt").textContent = text;
   $("wa").href = waLink(text);
   $("out").classList.add("on");
 });
 $("cp").addEventListener("click", async e => {
-  try { await navigator.clipboard.writeText(text); e.target.textContent = "Message copié"; }
+  try { await navigator.clipboard.writeText(text); e.target.textContent = T.messageCopie || "Message copié"; }
   catch { const r = document.createRange(); r.selectNodeContents($("outt")); getSelection().removeAllRanges(); getSelection().addRange(r); }
 });
 }
