@@ -320,3 +320,10 @@ footer .logo{color:#f3f1ee}
 .grille{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .6s cubic-bezier(.2,.7,.2,1),opacity .45s,margin .6s}
 .grille.on{grid-template-rows:1fr;opacity:1;margin-top:22px}
 .grille-in{overflow:hidden;min-height:0}
+
+/* ---------- logo 2027 : empreinte bleue « b » ---------- */
+.logo .em{width:44px;height:44px}
+.logo .wm{font-size:22px;letter-spacing:-.01em}
+.logo small{font-size:9.5px;font-weight:600;letter-spacing:.32em;margin-top:3px}
+#intro .itx b small{display:block;font-size:.42em;font-weight:600;letter-spacing:.34em;margin-top:6px}
+.about .photo .stamp{aspect-ratio:1;background:#0E1020}
