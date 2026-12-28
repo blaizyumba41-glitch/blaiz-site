@@ -1,0 +1,21 @@
+# Caddy à l'intérieur du conteneur (http simple sur le port 80).
+# Le https est géré par le Caddy principal du VPS (voir LISEZ-MOI.md).
+:80 {
+	root * /srv
+	encode zstd gzip
+	file_server
+
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; object-src 'none'"
+		-Server
+	}
+
+	@medias path *.webp *.jpg *.jpeg *.png *.mp4
+	header @medias Cache-Control "public, max-age=604800"
+	@code path / *.html *.js *.css
+	header @code Cache-Control "no-cache"
+}
