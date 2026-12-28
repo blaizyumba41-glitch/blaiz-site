@@ -72,6 +72,7 @@ window.SITE = {
 
     /* menu, boutons et formulaire */
     navRealisations: "Réalisations", navMotion: "Motion", navServices: "Services", navTarifs: "Tarifs", navApropos: "À propos", navContact: "Contact",
+    sousTelephone: "WhatsApp et appels", sousVille: "Travail à distance partout",
     boutonPasser: "Passer",
     fermer: "Fermer",
     ouvrirDossier: "Ouvrir le dossier",

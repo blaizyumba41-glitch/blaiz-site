@@ -65,6 +65,7 @@ window.SITE_EN = {
 
     /* menu, boutons et formulaire */
     navRealisations: "Work", navMotion: "Motion", navServices: "Services", navTarifs: "Prices", navApropos: "About", navContact: "Contact",
+    sousTelephone: "WhatsApp and calls", sousVille: "Working remotely anywhere",
     boutonPasser: "Skip",
     fermer: "Close",
     ouvrirDossier: "Open the folder",

@@ -10,7 +10,6 @@ try {
   const saved = localStorage.getItem("bz-lang");
   if (LANGS.includes(q)) { LANG = q; localStorage.setItem("bz-lang", q); }
   else if (LANGS.includes(saved)) LANG = saved;
-  else if (/^en/i.test(navigator.language || "") && !/^fr/i.test(navigator.language || "")) LANG = "en";
 } catch (e) {}
 if (LANG === "en" && !window.SITE_EN) LANG = "fr";
 document.documentElement.lang = LANG;
