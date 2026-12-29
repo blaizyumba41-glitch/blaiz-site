@@ -1,7 +1,5 @@
-/* Espace client : le client tape son code, la page retrouve ses fichiers chiffrés
-   dans /c/<identifiant>/ et les déchiffre dans son navigateur.
-   Le code n'est jamais envoyé au serveur : seul un identifiant tiré du code l'est.
-   Les fichiers sont ajoutés avec outils/espace-client.py (voir LISEZ-MOI.md). */
+/* Espace client : le client tape son code, le coffre du VPS (/api/, dossier coffre/ du dépôt)
+   vérifie le code, limite les essais et renvoie ses fichiers. Aucun fichier client dans ce dépôt. */
 (() => {
 "use strict";
 const $ = id => document.getElementById(id);
@@ -19,9 +17,9 @@ const TXT = {
     errVide: "Tapez le code reçu par WhatsApp.",
     errCourt: "Le code a 12 caractères, par exemple 7KQ2-M9XA-3FHD.",
     errFaux: "Ce code ne correspond à aucun dossier. Vérifiez-le dans le message WhatsApp.",
-    errAttente: n => `Trop d'essais. Réessayez dans ${n} s.`,
+    errAttente: n => `Trop d'essais. Réessayez dans ${Math.ceil(n / 60)} min.`,
     errReseau: "La connexion a échoué. Vérifiez votre internet et réessayez.",
-    errNavigateur: "Votre navigateur est trop ancien pour ouvrir vos fichiers. Essayez avec Chrome ou Safari à jour.",
+    errBientot: "L'espace client ouvre très bientôt. Écrivez à Blaise sur WhatsApp pour recevoir vos fichiers.",
     fichiers: n => n > 1 ? `${n} fichiers prêts` : "1 fichier prêt",
     toutTelecharger: t => `Tout télécharger (${t})`,
     telecharger: "Télécharger", enCours: "…", fait: "✓ Téléchargé", echec: "Réessayer",
@@ -40,9 +38,9 @@ const TXT = {
     errVide: "Type the code you received on WhatsApp.",
     errCourt: "The code has 12 characters, for example 7KQ2-M9XA-3FHD.",
     errFaux: "This code doesn't match any folder. Check it in the WhatsApp message.",
-    errAttente: n => `Too many tries. Try again in ${n} s.`,
+    errAttente: n => `Too many tries. Try again in ${Math.ceil(n / 60)} min.`,
     errReseau: "The connection failed. Check your internet and try again.",
-    errNavigateur: "Your browser is too old to open your files. Try an up-to-date Chrome or Safari.",
+    errBientot: "The client area opens very soon. Write to Blaise on WhatsApp to receive your files.",
     fichiers: n => n > 1 ? `${n} files ready` : "1 file ready",
     toutTelecharger: t => `Download all (${t})`,
     telecharger: "Download", enCours: "…", fait: "✓ Downloaded", echec: "Try again",
@@ -85,41 +83,6 @@ const fail = msg => {
   form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake");
 };
 
-/* ---------- essais limités sur cet appareil ---------- */
-const TRIES = "bz-essais";
-const waitLeft = () => {
-  try {
-    const t = JSON.parse(localStorage.getItem(TRIES) || "{}");
-    if (t.until && t.until > Date.now()) return Math.ceil((t.until - Date.now()) / 1000);
-  } catch (e) {}
-  return 0;
-};
-const badTry = () => {
-  try {
-    const t = JSON.parse(localStorage.getItem(TRIES) || "{}");
-    const n = (t.since && Date.now() - t.since < 600000 ? t.n || 0 : 0) + 1;
-    const o = { n, since: n === 1 ? Date.now() : t.since };
-    if (n >= 5) { o.until = Date.now() + 60000 * Math.min(2 ** (n - 5), 30); }
-    localStorage.setItem(TRIES, JSON.stringify(o));
-  } catch (e) {}
-};
-const goodTry = () => { try { localStorage.removeItem(TRIES); } catch (e) {} };
-
-/* ---------- chiffrement (doit rester identique à outils/espace-client.py) ---------- */
-const SALT = new TextEncoder().encode("blaiz-espace-client-v1");
-const ITER = 600000;
-async function derive(code) {
-  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(code), "PBKDF2", false, ["deriveBits"]);
-  const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: SALT, iterations: ITER }, base, 512));
-  const id = Array.from(bits.slice(0, 16), b => b.toString(16).padStart(2, "0")).join("");
-  const key = await crypto.subtle.importKey("raw", bits.slice(32, 64), "AES-GCM", false, ["decrypt"]);
-  return { id, key };
-}
-async function openBox(key, buf) {
-  const u = new Uint8Array(buf);
-  return crypto.subtle.decrypt({ name: "AES-GCM", iv: u.slice(0, 12) }, key, u.slice(12));
-}
-
 /* ---------- affichage ---------- */
 const size = n => n >= 1048576 ? (n / 1048576).toLocaleString(T.locale, { maximumFractionDigits: 1 }) + " " + T.mo
                                 : Math.max(1, Math.round(n / 1024)) + " " + T.ko;
@@ -127,21 +90,10 @@ const dateTxt = iso => { const [y, m, d] = iso.split("-").map(Number); return ne
 const ext = n => (n.split(".").pop() || "").slice(0, 4).toUpperCase();
 
 let current = null;
-async function download(file, btn) {
-  btn.disabled = true; btn.textContent = T.enCours;
-  try {
-    const r = await fetch(`../c/${current.id}/${encodeURIComponent(file.f)}`, { cache: "no-store" });
-    if (!r.ok) throw new Error("net");
-    const plain = await openBox(current.key, await r.arrayBuffer());
-    const url = URL.createObjectURL(new Blob([plain], { type: file.t || "application/octet-stream" }));
-    const a = document.createElement("a");
-    a.href = url; a.download = file.n; document.body.append(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 60000);
-    btn.textContent = T.fait; btn.classList.add("done");
-  } catch (e) {
-    btn.textContent = T.echec;
-  }
-  btn.disabled = false;
+const lien = file => `../api/telecharger?j=${encodeURIComponent(current)}&f=${encodeURIComponent(file.f)}`;
+function download(file, btn) {
+  const a = document.createElement("a"); a.href = lien(file); a.download = file.n; document.body.append(a); a.click(); a.remove();
+  btn.textContent = T.fait; btn.classList.add("done");
 }
 
 function show(m) {
@@ -154,7 +106,7 @@ function show(m) {
   $("exp").className = "exp" + (late ? " late" : "");
   $("exp").textContent = m.expire ? (late ? T.expire(dateTxt(m.expire)) : T.jusquau(dateTxt(m.expire))) : "";
   if (late) { $("count").textContent = ""; $("all").hidden = true; return; }
-  const files = Array.isArray(m.files) ? m.files : [];
+  const files = Array.isArray(m.fichiers) ? m.fichiers : [];
   $("count").textContent = T.fichiers(files.length);
   files.forEach(file => {
     const row = document.createElement("div"); row.className = "f";
@@ -170,7 +122,7 @@ function show(m) {
   all.onclick = async () => {
     all.disabled = true;
     const btns = list.querySelectorAll(".dl");
-    for (let i = 0; i < files.length; i++) { await download(files[i], btns[i]); await new Promise(r => setTimeout(r, 700)); }
+    for (let i = 0; i < files.length; i++) { download(files[i], btns[i]); await new Promise(r => setTimeout(r, 900)); }
     all.disabled = false;
   };
 }
@@ -184,18 +136,17 @@ form.addEventListener("submit", async e => {
   const code = clean(input.value);
   if (!code) return fail(T.errVide);
   if (code.length < 12) return fail(T.errCourt);
-  const w = waitLeft(); if (w) return fail(T.errAttente(w));
-  if (!window.crypto || !crypto.subtle) return fail(T.errNavigateur);
   go.disabled = true; go.textContent = T.ouverture;
   try {
-    const k = await derive(code);
-    const r = await fetch(`../c/${k.id}/m`, { cache: "no-store" });
-    if (r.status === 404) { badTry(); fail(T.errFaux); return; }
-    if (!r.ok) { fail(T.errReseau); return; }
-    let m;
-    try { m = JSON.parse(new TextDecoder().decode(await openBox(k.key, await r.arrayBuffer()))); }
-    catch (x) { badTry(); fail(T.errFaux); return; }
-    goodTry(); current = k; show(m);
+    const r = await fetch("../api/ouvrir", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code }), cache: "no-store" });
+    const json = (r.headers.get("Content-Type") || "").includes("application/json");
+    const d = json ? await r.json() : {};
+    if (!json) return fail(T.errBientot);
+    if (r.status === 429) return fail(T.errAttente(d.secondes || 60));
+    if (r.status === 404) return fail(T.errFaux);
+    if (r.status === 410) { current = null; return show({ client: d.client, expire: d.expire, fichiers: [] }); }
+    if (!r.ok) return fail(T.errReseau);
+    current = d.jeton; show(d);
   } catch (x) {
     fail(T.errReseau);
   } finally {
