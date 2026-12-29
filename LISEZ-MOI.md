@@ -82,16 +82,14 @@ Si vous modifiez le `Dockerfile` ou le `Caddyfile` du conteneur : refaites `dock
 
 ## Espace client (fichiers à récupérer)
 
-Page : https://blaiz.optimark.site/fichiers/ (lien « Espace client » en bas du site).
+Page client : https://blaiz.optimark.site/fichiers/ (lien « Espace client » en bas du site).
+Page de Blaise : https://blaiz.optimark.site/api/admin/ (mot de passe).
 
-1. Blaise dépose les fichiers prêts d'un client dans son dossier Drive « Espace clients », un sous-dossier par client.
-2. Il dit à Claude : « le client X est prêt, pour 30 jours ».
-3. Claude lance `python3 outils/espace-client.py ajouter --client "X" --jours 30 fichiers…`, envoie le dossier chiffré sur GitHub, et donne à Blaise le code et le lien direct à transmettre par WhatsApp.
-4. Le site se met à jour dans les 5 minutes (git pull du VPS).
-
-Sécurité :
-- Le dépôt est public : seuls des fichiers **chiffrés** (AES-256-GCM) y entrent, dans `site/c/<identifiant>/`. Sans le code, impossible de les lire.
-- Le code (12 caractères, environ 10^18 possibilités) n'est jamais écrit dans le dépôt ni envoyé au serveur : la page en tire un identifiant et une clé dans le navigateur.
-- 5 codes faux de suite sur un appareil : attente d'une minute, puis plus longue.
-- Après la date de fin, la page refuse le dossier ; `python3 outils/espace-client.py nettoyer` le retire.
-- Fichiers de 45 Mo au plus chacun.
+- Les fichiers des clients restent **uniquement sur le VPS** (`/opt/blaiz-clients`), jamais dans ce dépôt public.
+  Ils sont servis par le coffre (`coffre/`, un petit serveur à côté du site). Installation : `coffre/INSTALLATION.md`.
+- Blaise crée un dossier depuis son téléphone : nom du client, durée, fichiers (choisis aussi dans Google Drive).
+  Le coffre donne un code de 12 caractères et un message WhatsApp prêt à copier. Le code n'est gardé nulle part.
+- Essais de code limités : 5 codes faux en 10 minutes sur un appareil, puis attente de 15 minutes qui double ;
+  pause pour tout le site au-delà de 200 codes faux en une heure. Connexion admin limitée de la même façon.
+- Fichiers vérifiés par leur vrai type (PDF, PNG, JPG, WEBP, GIF, ZIP, MP4, PSD, AI/EPS), 150 Mo au plus chacun.
+- Les dossiers expirés sont supprimés automatiquement.
