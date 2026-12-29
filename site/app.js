@@ -91,7 +91,7 @@ const watch = el => { if (still) el.classList.add("in"); else io.observe(el); };
 
 /* ---------- intro + haut de page ---------- */
 const intro = $("intro"), wacta = $("wacta");
-let seen = false; try { seen = sessionStorage.getItem("bz-intro") === "1"; } catch (e) {}
+let seen = false; try { seen = sessionStorage.getItem("bz-intro") === "1" && !/[?&]intro=1/.test(location.search); } catch (e) {}
 const startHero = () => {
   document.body.classList.add("go");
   $("hlogo").classList.add("in");

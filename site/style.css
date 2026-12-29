@@ -327,3 +327,10 @@ footer .logo{color:#f3f1ee}
 .logo small{font-size:9.5px;font-weight:600;letter-spacing:.32em;margin-top:3px}
 #intro .itx b small{display:block;font-size:.42em;font-weight:600;letter-spacing:.34em;margin-top:6px}
 .about .photo .stamp{aspect-ratio:1;background:#0E1020}
+/* ouverture 2027 : même mise en scène (flèche qui clique), aux couleurs du nouveau logo */
+#intro{background:#0E1020}
+#intro .blob{background:#2A8DFF}
+#intro .blob::after{border-color:#14C6FF}
+#intro.play .blob{animation-name:blobz}
+@keyframes blobz{0%{scale:0;background:#2A8DFF}30%{scale:1.12}45%{scale:1;background:#2A8DFF;box-shadow:0 0 0 0 #14c6ff00}75%{scale:1;background:#2a8dff00;box-shadow:inset 0 0 0 3px #14C6FF}100%{scale:1.02;background:#2a8dff00;box-shadow:inset 0 0 0 0 #14c6ff00}}
+#intro .nm{color:#14C6FF}
