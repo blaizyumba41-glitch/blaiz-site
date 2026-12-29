@@ -91,7 +91,7 @@ const watch = el => { if (still) el.classList.add("in"); else io.observe(el); };
 
 /* ---------- intro + haut de page ---------- */
 const intro = $("intro"), wacta = $("wacta");
-let seen = false; try { seen = sessionStorage.getItem("bz-intro") === "1" && !new URLSearchParams(location.search).has("intro"); } catch (e) {}
+let seen = false; try { seen = sessionStorage.getItem("bz-intro") === "1"; } catch (e) {}
 const startHero = () => {
   document.body.classList.add("go");
   $("hlogo").classList.add("in");
@@ -105,7 +105,7 @@ else {
   requestAnimationFrame(() => intro.classList.add("play"));                // le curseur arrive et clique
   setTimeout(() => $("iem").classList.add("in"), 1750);                     // le rond devient le logo
   setTimeout(() => $("itx").classList.add("in"), 2900);                     // le nom s'écrit
-  const timer = setTimeout(endIntro, 3000);                                // puis le site s'ouvre
+  const timer = setTimeout(endIntro, 4600);                                // puis le site s'ouvre
   $("skip").addEventListener("click", () => { clearTimeout(timer); endIntro(); });
 }
 $("hlogo").addEventListener("mouseenter", e => { const l = e.currentTarget; l.classList.remove("in"); setTimeout(() => l.classList.add("in"), 450); });
