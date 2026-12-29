@@ -79,3 +79,19 @@ Si vous modifiez le `Dockerfile` ou le `Caddyfile` du conteneur : refaites `dock
 - Le formulaire vérifie le nom et le budget (nombres négatifs ou lettres refusés) et n'envoie rien à un serveur : il prépare un message WhatsApp.
 - En-têtes de sécurité dans le `Caddyfile` : CSP stricte (aucun script extérieur), anti-iframe, anti-sniff.
 - Conteneur en lecture seule, port ouvert seulement en local (127.0.0.1), https par le Caddy principal.
+
+## Espace client (fichiers à récupérer)
+
+Page : https://blaiz.optimark.site/fichiers/ (lien « Espace client » en bas du site).
+
+1. Blaise dépose les fichiers prêts d'un client dans son dossier Drive « Espace clients », un sous-dossier par client.
+2. Il dit à Claude : « le client X est prêt, pour 30 jours ».
+3. Claude lance `python3 outils/espace-client.py ajouter --client "X" --jours 30 fichiers…`, envoie le dossier chiffré sur GitHub, et donne à Blaise le code et le lien direct à transmettre par WhatsApp.
+4. Le site se met à jour dans les 5 minutes (git pull du VPS).
+
+Sécurité :
+- Le dépôt est public : seuls des fichiers **chiffrés** (AES-256-GCM) y entrent, dans `site/c/<identifiant>/`. Sans le code, impossible de les lire.
+- Le code (12 caractères, environ 10^18 possibilités) n'est jamais écrit dans le dépôt ni envoyé au serveur : la page en tire un identifiant et une clé dans le navigateur.
+- 5 codes faux de suite sur un appareil : attente d'une minute, puis plus longue.
+- Après la date de fin, la page refuse le dossier ; `python3 outils/espace-client.py nettoyer` le retire.
+- Fichiers de 45 Mo au plus chacun.

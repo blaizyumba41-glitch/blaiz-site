@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Espace client · Blaiz The Designer</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0c0c0e">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="fichiers.css">
+</head>
+<body>
+<header>
+  <a class="home" href="../" data-t="retour">← Blaiz The Designer</a>
+  <div class="lang" id="lang"><button type="button" data-lang="fr">FR</button><button type="button" data-lang="en">EN</button></div>
+</header>
+<main>
+  <h1 data-t="titre">Récupérez vos fichiers</h1>
+  <p class="lead" data-t="intro">Tapez le code personnel reçu par WhatsApp pour télécharger vos flyers, logos et profils.</p>
+
+  <form id="form" class="box" novalidate autocomplete="off">
+    <label for="code" data-t="champCode">Votre code client</label>
+    <input class="code" id="code" name="code" maxlength="20" spellcheck="false" autocapitalize="characters" autocorrect="off" placeholder="XXXX-XXXX-XXXX" aria-describedby="err">
+    <p class="err" id="err" aria-live="polite"></p>
+    <div class="sticky"><button class="go" type="submit" id="go" data-t="ouvrir">Ouvrir mes fichiers</button></div>
+  </form>
+
+  <section class="box files" id="files" hidden>
+    <div class="who"><span class="ok" aria-hidden="true">✓</span><div><b id="client"></b><span id="count"></span></div></div>
+    <div id="list"></div>
+    <p class="exp" id="exp"></p>
+    <div class="sticky"><button class="go" type="button" id="all"></button></div>
+    <button class="other" type="button" id="other" data-t="autreCode">Utiliser un autre code</button>
+  </section>
+
+  <ol class="steps">
+    <li><b>1</b><span data-t="etape1">Blaise termine votre travail et vous envoie un code par WhatsApp.</span></li>
+    <li><b>2</b><span data-t="etape2">Vous tapez le code ici et téléchargez vos fichiers quand vous voulez.</span></li>
+    <li><b>3</b><span data-t="etape3">Après la date indiquée, le code ne marche plus. Personne d'autre ne voit vos fichiers.</span></li>
+  </ol>
+</main>
+<script src="fichiers.js"></script>
+</body>
+</html>

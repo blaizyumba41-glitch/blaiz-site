@@ -334,3 +334,5 @@ footer .logo{color:#f3f1ee}
 #intro.play .blob{animation-name:blobz}
 @keyframes blobz{0%{scale:0;background:#2A8DFF}30%{scale:1.12}45%{scale:1;background:#2A8DFF;box-shadow:0 0 0 0 #14c6ff00}75%{scale:1;background:#2a8dff00;box-shadow:inset 0 0 0 3px #14C6FF}100%{scale:1.02;background:#2a8dff00;box-shadow:inset 0 0 0 0 #14c6ff00}}
 #intro .nm{color:#14C6FF}
+footer .espace{color:#f3f1ee;font-weight:700;text-decoration:none;border:1px solid #2a2a30;border-radius:999px;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center}
+footer .espace:hover{border-color:var(--or)}
