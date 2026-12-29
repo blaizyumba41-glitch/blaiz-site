@@ -61,6 +61,7 @@ window.SITE_EN = {
     boutonEnvoyer: "Send on WhatsApp",
     boutonCopier: "Copy the message",
     messageCopie: "Message copied",
+    lienEspaceClient: "Client area: get my files",
     piedDePage: "© 2026 Blaise Yumba · Graphic designer · Lubumbashi",
 
     /* menu, boutons et formulaire */

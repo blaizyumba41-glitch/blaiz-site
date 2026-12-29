@@ -320,3 +320,5 @@ footer .logo{color:#f3f1ee}
 .grille{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .6s cubic-bezier(.2,.7,.2,1),opacity .45s,margin .6s}
 .grille.on{grid-template-rows:1fr;opacity:1;margin-top:22px}
 .grille-in{overflow:hidden;min-height:0}
+footer .espace{color:#f3f1ee;font-weight:700;text-decoration:none;border:1px solid #2a2a30;border-radius:999px;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center}
+footer .espace:hover{border-color:var(--or)}
