@@ -230,3 +230,11 @@ body.lock{overflow:hidden}
 .spin-ph.has-cover .topcar{opacity:.9}
 
 @media (max-width:1240px) and (min-width:981px){.nav-cta .wa-btn{display:none}.links{gap:18px}}
+
+/* atelier : petite photo nette */
+.atelier-vis{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;padding:28px 0}
+.atelier-vis .deco{position:absolute;width:62%;max-width:300px;aspect-ratio:1;border-radius:24px;background:var(--r);opacity:.12;top:6px;left:50%;transform:translateX(-30%) rotate(6deg)}
+.ph.small-photo{width:100%;max-width:300px;aspect-ratio:236/158;position:relative;box-shadow:0 20px 40px -22px rgba(11,18,32,.5);border:4px solid #fff}
+.atelier-badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:360px}
+.atelier-badges span{background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;box-shadow:0 4px 12px -6px rgba(0,0,0,.2)}
+#pieces .ph img{object-position:center 60%}
