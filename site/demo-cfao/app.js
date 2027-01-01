@@ -58,15 +58,15 @@ document.querySelectorAll("img").forEach(i => {
   // ===== Visite 360° =====
   var tour=document.getElementById('tour'), title=document.getElementById('tour-title'), img=document.getElementById('spin-img'), ph=document.getElementById('spin-ph');
   var range=document.getElementById('spin-range'), topcar=document.getElementById('topcar'), lab=document.getElementById('spin-label');
-  var slugs={'Hilux':'hilux','Land Cruiser 70':'land-cruiser-70','Land Cruiser 300':'land-cruiser-300','Land Cruiser Prado':'prado','Fortuner':'fortuner','RAV4':'rav4'};
+  var slugs={'Nouveau Hilux':'nouveau-hilux','Hilux GR Sport':'hilux-gr-sport','Hilux':'hilux','Land Cruiser 70':'land-cruiser-70','Land Cruiser Prado':'prado','Land Cruiser FJ':'land-cruiser-fj'};
   var names=['Vue de face','3/4 avant gauche','Côté gauche','3/4 arrière gauche','Vue arrière','3/4 arrière droit','Côté droit','3/4 avant droit'];
   var slug='hilux', frame=0, hasFrames=false, lastModel='Hilux';
   function pad(n){return (n+1<10?'0':'')+(n+1)}
   function show(n){frame=(n%24+24)%24;range.value=frame;
     if(hasFrames){img.src='photos/360/'+slug+'/'+pad(frame)+'.jpg'}
     else{topcar.style.transform='rotate('+(frame*15)+'deg)';lab.textContent=names[Math.round(frame/3)%8]}}
-  function openTour(model){lastModel=model;slug=slugs[model]||'hilux';title.textContent=(model.indexOf('Land')===0||model==='RAV4'?'Toyota ':'Toyota ')+model;
-    var probe=new Image();probe.onload=function(){hasFrames=true;img.hidden=false;ph.hidden=true;show(0)};probe.onerror=function(){hasFrames=false;img.hidden=true;ph.hidden=false;show(0)};probe.src='photos/360/'+slug+'/01.jpg';
+  function openTour(model){lastModel=model;slug=slugs[model]||'hilux';title.textContent=model.indexOf('Toyota')===0?model:'Toyota '+model;
+    var probe=new Image();probe.onload=function(){hasFrames=true;img.hidden=false;ph.hidden=true;show(0)};probe.onerror=function(){hasFrames=false;img.hidden=true;ph.hidden=false;var c=new Image();c.onload=function(){ph.style.backgroundImage='linear-gradient(rgba(243,244,246,.55),rgba(243,244,246,.55)),url('+c.src+')';ph.classList.add('has-cover')};c.onerror=function(){ph.style.backgroundImage='';ph.classList.remove('has-cover')};c.src='photos/'+slug+'.jpg';show(0)};probe.src='photos/360/'+slug+'/01.jpg';
     var pin=document.getElementById('pano-in'), pimg=new Image();pimg.onload=function(){pin.style.backgroundImage='url('+pimg.src+')';pin.querySelector('.pano-ph').hidden=true};pimg.onerror=function(){pin.style.backgroundImage='';pin.querySelector('.pano-ph').hidden=false};pimg.src='photos/interieur/'+slug+'.jpg';
     setView('ext');tour.hidden=false;document.body.classList.add('lock');document.getElementById('vehicule').value=model;}
   function closeTour(){tour.hidden=true;document.body.classList.remove('lock')}

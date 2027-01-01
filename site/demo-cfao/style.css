@@ -223,3 +223,10 @@ body.lock{overflow:hidden}
   .viewer{aspect-ratio:4/3.4}
   .car-act .btn{flex:1}
 }
+
+.car .ph{aspect-ratio:16/10}
+.hero-ph img{object-position:65% center}
+.spin-ph.has-cover{background-size:cover;background-position:center}
+.spin-ph.has-cover .topcar{opacity:.9}
+
+@media (max-width:1240px) and (min-width:981px){.nav-cta .wa-btn{display:none}.links{gap:18px}}
