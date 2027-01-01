@@ -84,6 +84,12 @@ document.querySelectorAll("img").forEach(i => {
   document.querySelectorAll('[data-view]').forEach(function(b){b.addEventListener('click',function(){setView(b.dataset.view)})});
   document.querySelectorAll('.hs').forEach(function(h){h.addEventListener('click',function(){document.querySelectorAll('.hs').forEach(function(x){x.classList.remove('on')});h.classList.add('on');document.getElementById('tip').textContent=h.dataset.tip})});
 
+  // Bouton Itinéraire : mettre le lien Google Maps dans data-maps de #itineraire
+  var iti=document.getElementById('itineraire');
+  if(iti){var url=iti.getAttribute('data-maps');
+    if(url&&/^https:\/\//.test(url)){iti.href=url;iti.target='_blank';iti.rel='noopener'}
+    else{iti.addEventListener('click',function(e){e.preventDefault();say('Démo : le bouton ouvrira Google Maps vers la concession.')})}}
+
   // Formulaire de rendez-vous
   var form=document.getElementById('rdv-form'), done=document.getElementById('rdv-done');
   var dateIn=document.getElementById('date');

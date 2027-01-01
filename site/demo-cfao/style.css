@@ -238,3 +238,6 @@ body.lock{overflow:hidden}
 .atelier-badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:360px}
 .atelier-badges span{background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;box-shadow:0 4px 12px -6px rgba(0,0,0,.2)}
 #pieces .ph img{object-position:center 60%}
+
+#itineraire{margin-top:22px}
+#contact .ph.map img{object-position:center}
