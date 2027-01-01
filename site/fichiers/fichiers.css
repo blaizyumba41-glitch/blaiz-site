@@ -1,4 +1,4 @@
-:root{color-scheme:dark;--n:#0e1020;--n2:#16161a;--ink:#f3f1ee;--mut:#a9a7ad;--line:#2a3058;--ac:#14C6FF;--ac2:#4A55FF;--ok:#16c47f;--bad:#ff6b7a}
+:root{color-scheme:dark;--n:#0c0c0e;--n2:#16161a;--ink:#f3f1ee;--mut:#a9a7ad;--line:#2a2a30;--ac:#ff5a1f;--ac2:#ff5a1f;--ok:#16c47f;--bad:#ff6b7a}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;overflow-x:hidden}
 body{background:var(--n);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
