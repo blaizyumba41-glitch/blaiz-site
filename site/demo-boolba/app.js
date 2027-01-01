@@ -1,7 +1,8 @@
 /* Images absentes : on retire l'emplacement (remplace les onerror en ligne, bloqués par la sécurité du site). */
 document.querySelectorAll("img").forEach(i => {
-  if (i.complete && !i.naturalWidth) i.remove();
-  else i.addEventListener("error", () => i.remove());
+  const gone = () => { if (i.id) i.hidden = true; else i.remove(); };
+  if (i.getAttribute("src") && i.complete && !i.naturalWidth) gone();
+  else i.addEventListener("error", gone);
 });
 (function(){
   'use strict';
