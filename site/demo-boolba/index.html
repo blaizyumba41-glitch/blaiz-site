@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Boolba Logistic &amp; Store · Achat et transit jusqu'à Lubumbashi (démo OptiMark)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2A0E2C">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="demo-ribbon" role="note">Démo · proposition OptiMark pour Boolba Logistic &amp; Store · logo, photos, prix et délais provisoires</div>
+
+<header class="nav" id="haut">
+  <div class="wrap nav-in">
+    <a class="brand" href="#haut" aria-label="Boolba Logistic &amp; Store, accueil">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EE4F7E"/><stop offset="1" stop-color="#FFA37A"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg)"/><g fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 10V30h9q6 0 6-5.5Q28 20 23 20H13M13 20h8.5q4.5 0 4.5-5 0-5-5-5h-8"/><path d="M24 10h8v8" stroke-width="3"/></g></svg>
+      <span><strong>Boolba Logistic &amp; Store</strong><small>Achat et transit jusqu'à Lubumbashi</small></span>
+    </a>
+    <nav class="links" aria-label="Menu principal">
+      <a href="#acheter">Achetez pour moi</a><a href="#vehicules">Véhicules</a><a href="#fret">Tarifs et fret</a><a href="#suivi">Suivi</a><a href="#store">Store</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="btn ghost-dark wa-btn" type="button" data-wa="Bonjour Boolba, j'aimerais des informations."><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/></svg><span>WhatsApp</span></button>
+      <a class="btn primary" href="#acheter">Devis gratuit</a>
+    </div>
+    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span><em>Menu</em></button>
+  </div>
+  <nav class="mobile-menu" aria-label="Menu mobile">
+    <a href="#suivi">Suivre mon colis</a><a href="#acheter">Achetez pour moi</a><a href="#vehicules">Véhicules</a><a href="#fret">Tarifs et fret</a><a href="#store">Store à Lubumbashi</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<!-- ============ ACCUEIL ============ -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"><img src="photos/accueil.jpg" alt=""></div>
+  <div class="wrap hero-in">
+    <div class="hero-txt reveal">
+      <p class="route-pill"><span class="dot"></span>Japon · Singapour → Dar es Salaam → Lubumbashi</p>
+      <h1>Achetez à l'étranger,<br>recevez à Lubumbashi</h1>
+      <p class="lead">Véhicules et marchandises : on achète pour vous, on expédie, on dédouane et vous suivez chaque étape.</p>
+      <div class="hero-cta">
+        <a class="btn primary big" href="#acheter">Demander un devis</a>
+        <button class="btn ghost big wa-btn" type="button" data-wa="Bonjour Boolba, j'aimerais faire venir un article jusqu'à Lubumbashi."><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/></svg><span>Écrire sur WhatsApp</span></button>
+      </div>
+      <p class="pay-line">Paiement Airtel Money · Orange Money · M-Pesa · virement · cash</p>
+    </div>
+
+    <form class="track-card reveal" id="track-form" novalidate>
+      <div class="tc-head"><strong>Suivre mon colis</strong><span class="tag">Sans compte</span></div>
+      <div class="f">
+        <label for="track-in" class="sr">Numéro de suivi</label>
+        <div class="row">
+          <input id="track-in" name="track" inputmode="text" autocomplete="off" autocapitalize="characters" placeholder="Ex. BLB-24817" maxlength="12">
+          <button class="btn dark" type="submit">Suivre</button>
+        </div>
+        <p class="err" aria-live="polite"></p>
+      </div>
+      <div class="mini-route" id="mini-route" aria-hidden="true">
+        <div class="bar"><i id="mini-prog"></i></div>
+        <ol id="mini-stops"><li>Japon</li><li>Singapour</li><li>Dar es Salaam</li><li>Kasumbalesa</li><li>Lubumbashi</li></ol>
+      </div>
+      <p class="tc-hint">Essayez avec <button type="button" class="linkish" data-demo="BLB-24817">BLB-24817</button>, <button type="button" class="linkish" data-demo="BLB-31052">BLB-31052</button> ou <button type="button" class="linkish" data-demo="BLB-10933">BLB-10933</button></p>
+    </form>
+  </div>
+</section>
+
+<section class="quick wrap" aria-label="Nos services">
+  <a class="qcard reveal" href="#acheter"><span class="qi"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg></span><strong>Achetez pour moi</strong><span>Collez le lien ou la photo d'un article, on vous envoie le prix rendu.</span><em>Envoyer un lien →</em></a>
+  <a class="qcard reveal" href="#fret"><span class="qi"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/></svg></span><strong>Calculateur de fret</strong><span>Poids ou volume, et vous voyez le coût et le délai tout de suite.</span><em>Calculer →</em></a>
+  <a class="qcard reveal" href="#vehicules"><span class="qi"><svg viewBox="0 0 24 24"><path d="M3 15l2-5a3 3 0 0 1 3-2h8a3 3 0 0 1 3 2l2 5v3H3z"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg></span><strong>Véhicules</strong><span>Commandés au Japon ou à Singapour, livrés à Lubumbashi.</span><em>Voir les modèles →</em></a>
+  <a class="qcard reveal" href="#store"><span class="qi"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></span><strong>Store à Lubumbashi</strong><span>Articles déjà en stock, livrables tout de suite.</span><em>Voir le stock →</em></a>
+</section>
+
+<!-- ============ SUIVI ============ -->
+<section id="suivi" class="sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Suivi de colis</p>
+      <h2>Vous savez toujours où est votre colis</h2>
+      <p class="sub">Chaque étape est mise à jour par l'équipe Boolba, de l'achat jusqu'à la remise à Lubumbashi.</p>
+    </div>
+
+    <div class="track-empty reveal" id="track-empty">
+      <p>Entrez votre numéro de suivi en haut de la page, ou essayez un exemple :</p>
+      <div class="chips"><button type="button" class="chip" data-demo="BLB-24817">Véhicule à la frontière</button><button type="button" class="chip" data-demo="BLB-31052">Colis arrivé</button><button type="button" class="chip" data-demo="BLB-10933">Commande en préparation</button></div>
+    </div>
+
+    <div class="track-result" id="track-result" hidden>
+      <div class="tr-side">
+        <figure class="ph tr-ph"><img id="tr-img" alt=""><figcaption id="tr-cap">Photo de l'article</figcaption></figure>
+        <div class="tr-info">
+          <p class="tr-num" id="tr-num">BLB-24817</p>
+          <h3 id="tr-title">Toyota Land Cruiser Prado</h3>
+          <p class="tr-meta" id="tr-meta">Acheté au Japon le 2 déc.</p>
+          <span class="status" id="tr-status">En route</span>
+        </div>
+        <div class="tr-pay" id="tr-pay">
+          <p>Solde à payer avant la remise</p>
+          <button class="btn primary big full" type="button" id="pay-open">Payer le solde · <span id="pay-amt">1 250 $</span></button>
+          <button class="btn ghost-dark full wa-btn" type="button" id="tr-wa"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/></svg><span>Étapes sur WhatsApp</span></button>
+        </div>
+      </div>
+      <ol class="timeline" id="timeline"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACHETEZ POUR MOI ============ -->
+<section id="acheter" class="sec alt">
+  <div class="wrap buy-grid">
+    <div class="reveal">
+      <p class="kicker">Achetez pour moi</p>
+      <h2>Vous trouvez l'article, on s'occupe du reste</h2>
+      <p class="sub">Collez le lien d'un site étranger ou envoyez une photo. Vous recevez un devis avec le prix, le transport et le dédouanement, rendu à Lubumbashi.</p>
+      <ol class="steps">
+        <li><b>1</b><span><strong>Vous envoyez</strong> un lien ou une photo</span></li>
+        <li><b>2</b><span><strong>On vous répond</strong> avec le prix rendu Lubumbashi</span></li>
+        <li><b>3</b><span><strong>Vous payez un acompte</strong>, on achète et on expédie</span></li>
+        <li><b>4</b><span><strong>Vous suivez</strong> jusqu'à la remise</span></li>
+      </ol>
+    </div>
+
+    <div class="buy-card reveal">
+      <form id="buy-form" novalidate>
+        <div class="seg" role="radiogroup" aria-label="Type de demande">
+          <button type="button" class="on" role="radio" aria-checked="true" data-kind="lien">J'ai un lien</button>
+          <button type="button" role="radio" aria-checked="false" data-kind="photo">J'ai une photo</button>
+        </div>
+        <div class="f" id="f-lien">
+          <label for="b-lien">Lien de l'article</label>
+          <input id="b-lien" type="url" inputmode="url" placeholder="https://… (site au Japon, à Dubaï, en Chine…)" autocomplete="off">
+          <p class="err"></p>
+        </div>
+        <div class="f off" id="f-photo">
+          <label for="b-photo">Photo de l'article</label>
+          <label class="file" for="b-photo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-9 7"/></svg><span id="b-photo-name">Choisir une photo (JPG ou PNG)</span></label>
+          <input id="b-photo" class="sr" type="file" accept="image/jpeg,image/png,image/webp">
+          <p class="err"></p>
+        </div>
+        <div class="f">
+          <label for="b-desc">Ce que vous voulez</label>
+          <input id="b-desc" placeholder="Ex. Toyota Hilux diesel, ou 2 pneus 265/65 R17" autocomplete="off" maxlength="120">
+          <p class="err"></p>
+        </div>
+        <div class="two">
+          <div class="f">
+            <label for="b-qte">Quantité</label>
+            <input id="b-qte" type="number" inputmode="numeric" min="1" max="500" value="1">
+            <p class="err"></p>
+          </div>
+          <div class="f">
+            <label for="b-ville">Livraison à</label>
+            <select id="b-ville"><option>Lubumbashi</option><option>Likasi</option><option>Kolwezi</option><option>Kasumbalesa</option></select>
+            <p class="err"></p>
+          </div>
+        </div>
+        <div class="f">
+          <label for="b-tel">Votre numéro WhatsApp</label>
+          <input id="b-tel" type="tel" inputmode="tel" value="+243 " autocomplete="tel">
+          <p class="err"></p>
+        </div>
+
+        <div class="preview" aria-live="polite">
+          <p class="pv-t">Aperçu de votre demande</p>
+          <p id="pv-text">Votre demande s'affiche ici pendant que vous écrivez.</p>
+        </div>
+        <button class="btn primary big full" type="submit">Recevoir mon devis</button>
+        <p class="fine">Réponse sur WhatsApp, devis gratuit et sans engagement.</p>
+      </form>
+      <div class="done" id="buy-done" hidden>
+        <span class="ok-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12l4 4 8-8"/></svg></span>
+        <h3>Demande prête</h3>
+        <p id="buy-summary"></p>
+        <p class="fine">Dans la version finale, elle part sur le WhatsApp de Boolba.</p>
+        <button class="btn ghost-dark" type="button" id="buy-again">Faire une autre demande</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VÉHICULES ============ -->
+<section id="vehicules" class="sec">
+  <div class="wrap">
+    <div class="sec-head row-head reveal">
+      <div>
+        <p class="kicker">Véhicules à commander</p>
+        <h2>Choisissez, on le fait venir</h2>
+        <p class="sub">Achetés au Japon ou à Singapour, prix rendu Lubumbashi, dédouanement compris. Année et kilométrage selon le stock du jour.</p>
+      </div>
+      <div class="search">
+        <label for="q" class="sr">Rechercher un véhicule</label>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="q" type="search" placeholder="Rechercher : prado, pick-up, japon…" autocomplete="off">
+      </div>
+    </div>
+    <div class="chips reveal" role="group" aria-label="Filtrer">
+      <button type="button" class="chip on" data-f="tous">Tous</button><button type="button" class="chip" data-f="pickup">Pick-up</button><button type="button" class="chip" data-f="suv">SUV</button><button type="button" class="chip" data-f="4x4">4x4</button>
+    </div>
+    <div class="recent" id="recent" hidden><span>Vus récemment :</span><div id="recent-list"></div></div>
+    <div class="cars" id="cars">
+      <article class="car reveal" data-cat="pickup" data-name="Toyota Hilux" data-key="toyota hilux pick-up pickup japon diesel">
+        <figure class="ph"><img src="photos/hilux.jpg" alt="Toyota Hilux" loading="lazy"><figcaption>Photo : Hilux</figcaption></figure>
+        <div class="car-b"><p class="cat">Pick-up · Japon</p><h3>Toyota Hilux</h3><p class="price">dès <b>24 500 $</b></p><p class="meta">Rendu Lubumbashi · 45 à 60 jours</p><button class="btn secondary full" type="button" data-ask="Toyota Hilux">Demander ce véhicule</button></div>
+      </article>
+      <article class="car reveal" data-cat="4x4" data-name="Toyota Land Cruiser 70" data-key="toyota land cruiser landcruiser 70 lc70 4x4 japon">
+        <figure class="ph"><img src="photos/land-cruiser-70.jpg" alt="Toyota Land Cruiser 70" loading="lazy"><figcaption>Photo : Land Cruiser 70</figcaption></figure>
+        <div class="car-b"><p class="cat">4x4 · Japon</p><h3>Toyota Land Cruiser 70</h3><p class="price">dès <b>38 900 $</b></p><p class="meta">Rendu Lubumbashi · 45 à 60 jours</p><button class="btn secondary full" type="button" data-ask="Toyota Land Cruiser 70">Demander ce véhicule</button></div>
+      </article>
+      <article class="car reveal" data-cat="suv" data-name="Toyota Land Cruiser Prado" data-key="toyota land cruiser landcruiser prado suv japon">
+        <figure class="ph"><img src="photos/prado.jpg" alt="Toyota Land Cruiser Prado" loading="lazy"><figcaption>Photo : Prado</figcaption></figure>
+        <div class="car-b"><p class="cat">SUV · Japon</p><h3>Toyota Land Cruiser Prado</h3><p class="price">dès <b>31 200 $</b></p><p class="meta">Rendu Lubumbashi · 45 à 60 jours</p><button class="btn secondary full" type="button" data-ask="Toyota Land Cruiser Prado">Demander ce véhicule</button></div>
+      </article>
+      <article class="car reveal" data-cat="suv" data-name="Toyota Land Cruiser FJ" data-key="toyota land cruiser landcruiser fj suv singapour">
+        <figure class="ph"><img src="photos/land-cruiser-fj.jpg" alt="Toyota Land Cruiser FJ" loading="lazy"><figcaption>Photo : Land Cruiser FJ</figcaption></figure>
+        <div class="car-b"><p class="cat">SUV · Singapour</p><h3>Toyota Land Cruiser FJ</h3><p class="price">dès <b>29 800 $</b></p><p class="meta">Rendu Lubumbashi · 50 à 65 jours</p><button class="btn secondary full" type="button" data-ask="Toyota Land Cruiser FJ">Demander ce véhicule</button></div>
+      </article>
+    </div>
+    <p class="no-res" id="no-res" hidden>Aucun véhicule ne correspond. Demandez-le quand même : <a href="#acheter">on le cherche pour vous →</a></p>
+  </div>
+</section>
+
+<!-- ============ FRET ============ -->
+<section id="fret" class="sec alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Tarifs et fret</p>
+      <h2>Combien pour l'amener à Lubumbashi ?</h2>
+      <p class="sub">Une estimation en direct. Le devis final est confirmé par Boolba sur WhatsApp.</p>
+    </div>
+    <div class="calc reveal">
+      <form id="calc-form" class="calc-in" novalidate>
+        <div class="seg" role="radiogroup" aria-label="Que voulez-vous envoyer ?">
+          <button type="button" class="on" role="radio" aria-checked="true" data-type="colis">Un colis</button>
+          <button type="button" role="radio" aria-checked="false" data-type="vehicule">Un véhicule</button>
+        </div>
+        <div class="two">
+          <div class="f"><label for="c-dep">Départ</label><select id="c-dep"></select><p class="err"></p></div>
+          <div class="f" id="f-mode"><label for="c-mode">Transport</label><select id="c-mode"><option value="bateau">Bateau puis camion</option><option value="avion">Avion</option></select><p class="err"></p></div>
+          <div class="f off" id="f-vtype"><label for="c-vtype">Type de véhicule</label><select id="c-vtype"><option value="berline">Berline</option><option value="suv" selected>SUV</option><option value="pickup">Pick-up</option></select><p class="err"></p></div>
+        </div>
+        <div id="colis-fields">
+          <div class="seg small" role="radiogroup" aria-label="Mesure">
+            <button type="button" class="on" role="radio" aria-checked="true" data-measure="kg">Au poids</button>
+            <button type="button" role="radio" aria-checked="false" data-measure="m3">Au volume</button>
+          </div>
+          <div class="two">
+            <div class="f"><label for="c-qty" id="lab-qty">Poids (kg)</label><input id="c-qty" type="number" inputmode="decimal" min="0" step="any" value="35"><p class="err"></p></div>
+            <div class="f"><label for="c-val">Valeur de la marchandise ($)</label><input id="c-val" type="number" inputmode="decimal" min="0" step="any" value="400"><p class="err"></p></div>
+          </div>
+        </div>
+        <div class="f off" id="f-vprix"><label for="c-vprix">Prix d'achat du véhicule ($)</label><input id="c-vprix" type="number" inputmode="decimal" min="0" step="any" value="12000"><p class="err"></p></div>
+      </form>
+      <div class="calc-out">
+        <p class="co-t">Estimation rendue à Lubumbashi</p>
+        <p class="co-total" id="co-total">—</p>
+        <p class="co-delay" id="co-delay"></p>
+        <ul class="co-lines" id="co-lines"></ul>
+        <button class="btn primary big full" type="button" id="calc-go">Réserver l'envoi</button>
+        <p class="fine">Tarifs fictifs pour la démo : Boolba y mettra ses vrais prix.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STORE ============ -->
+<section id="store" class="sec">
+  <div class="wrap">
+    <div class="sec-head row-head reveal">
+      <div>
+        <p class="kicker">Store à Lubumbashi</p>
+        <h2>Déjà en stock, livrable tout de suite</h2>
+        <p class="sub">Prix final affiché, dédouané, sans attendre le bateau.</p>
+      </div>
+    </div>
+    <div class="store">
+      <article class="item reveal">
+        <figure class="ph"><img src="photos/hilux-gr-sport.jpg" alt="Toyota Hilux GR Sport" loading="lazy"><figcaption>Photo : véhicule</figcaption><span class="stock">En stock</span></figure>
+        <div class="item-b"><p class="cat">Véhicule</p><h3>Toyota Hilux GR Sport</h3><p class="price"><b>36 900 $</b><small>Rendu, dédouané</small></p><button class="btn secondary full" type="button" data-reserve="Toyota Hilux GR Sport · 36 900 $">Réserver</button></div>
+      </article>
+      <article class="item reveal">
+        <figure class="ph"><img src="photos/nouveau-hilux.jpg" alt="Nouveau Toyota Hilux" loading="lazy"><figcaption>Photo : véhicule</figcaption><span class="stock">En stock</span></figure>
+        <div class="item-b"><p class="cat">Véhicule</p><h3>Nouveau Toyota Hilux</h3><p class="price"><b>43 500 $</b><small>Rendu, dédouané</small></p><button class="btn secondary full" type="button" data-reserve="Nouveau Toyota Hilux · 43 500 $">Réserver</button></div>
+      </article>
+      <article class="item reveal">
+        <figure class="ph"><img src="photos/entrepot.jpg" alt="Entrepôt de pièces et accessoires" loading="lazy"><figcaption>Photo : entrepôt</figcaption><span class="stock">En stock</span></figure>
+        <div class="item-b"><p class="cat">Pièces</p><h3>Pièces et accessoires auto</h3><p class="price"><b>Sur demande</b><small>Disponibilité sur WhatsApp</small></p><button class="btn secondary full" type="button" data-reserve="Pièces et accessoires auto">Demander une pièce</button></div>
+      </article>
+      <article class="item reveal">
+        <figure class="ph"><figcaption>Photo article à venir</figcaption><span class="stock">En stock</span></figure>
+        <div class="item-b"><p class="cat">Maison</p><h3>Groupe électrogène 5 kVA</h3><p class="price"><b>690 $</b><small>Livré à Lubumbashi</small></p><button class="btn secondary full" type="button" data-reserve="Groupe électrogène 5 kVA · 690 $">Réserver</button></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="sec alt">
+  <div class="wrap contact reveal">
+    <div>
+      <p class="kicker">Contact</p>
+      <h2>Une question avant de commander ?</h2>
+      <p class="sub">L'équipe Boolba répond sur WhatsApp et au bureau de Lubumbashi.</p>
+      <ul class="c-list">
+        <li><span class="qi"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/></svg></span><span><strong>WhatsApp</strong>Réponse rapide, photos et devis</span></li>
+        <li><span class="qi"><svg viewBox="0 0 24 24"><path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg></span><span><strong>Bureau à Lubumbashi</strong>Adresse à confirmer</span></li>
+        <li><span class="qi"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14.5h2"/></svg></span><span><strong>Paiement</strong>Airtel Money, Orange Money, M-Pesa, virement ou cash</span></li>
+      </ul>
+    </div>
+    <div class="c-card">
+      <h3>Écrivez-nous</h3>
+      <p>Un clic ouvre WhatsApp avec votre message déjà prêt.</p>
+      <button class="btn primary big full wa-btn" type="button" data-wa="Bonjour Boolba, j'ai une question."><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/></svg><span>Écrire sur WhatsApp</span></button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><strong>Boolba Logistic &amp; Store</strong> · Achat, transit et dédouanement jusqu'à Lubumbashi</p>
+    <p class="by">Démo réalisée par OptiMark · janvier 2027</p>
+  </div>
+</footer>
+
+<!-- Barre fixe sur téléphone -->
+<div class="sticky-bar">
+  <button class="wa-round wa-btn" type="button" data-wa="Bonjour Boolba, j'aimerais des informations."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/></svg><span>WhatsApp</span></button>
+  <a class="btn primary big" href="#acheter">Demander un devis</a>
+</div>
+
+<!-- Paiement du solde -->
+<div class="modal" id="pay" hidden role="dialog" aria-modal="true" aria-labelledby="pay-title">
+  <div class="sheet">
+    <button class="x" type="button" id="pay-close" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Fermer</span></button>
+    <form id="pay-form" novalidate>
+      <h3 id="pay-title">Payer le solde</h3>
+      <p class="sub" id="pay-for">BLB-24817</p>
+      <div class="ops" role="radiogroup" aria-label="Moyen de paiement">
+        <button type="button" class="op on" role="radio" aria-checked="true" data-op="Airtel Money"><i style="background:#E4002B"></i>Airtel Money</button>
+        <button type="button" class="op" role="radio" aria-checked="false" data-op="Orange Money"><i style="background:#FF7900"></i>Orange Money</button>
+        <button type="button" class="op" role="radio" aria-checked="false" data-op="M-Pesa"><i style="background:#00A651"></i>M-Pesa</button>
+      </div>
+      <div class="f"><label for="pay-tel">Numéro qui paie</label><input id="pay-tel" type="tel" inputmode="tel" value="+243 "><p class="err"></p></div>
+      <button class="btn primary big full" type="submit" id="pay-go">Payer 1 250 $</button>
+      <p class="fine">Vous confirmez avec votre code secret sur votre téléphone. Boolba valide ensuite la réception du paiement.</p>
+    </form>
+    <div class="done" id="pay-done" hidden>
+      <span class="ok-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12l4 4 8-8"/></svg></span>
+      <h3>Demande de paiement envoyée</h3>
+      <p id="pay-summary"></p>
+      <p class="fine">Démo : aucun paiement réel n'est fait.</p>
+      <button class="btn ghost-dark" type="button" id="pay-ok">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
